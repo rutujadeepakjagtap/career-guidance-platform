@@ -5,14 +5,30 @@
 </head>
 <body>
 
-<h1>Career Guidance Dashboard</h1>
-
-<h2>
+<h1>
     Welcome
     <span th:text="${name}"></span>
+</h1>
+
+<h2>
+    Total Quizzes:
+    <span th:text="${totalQuizzes}"></span>
 </h2>
 
-<p>Login Successful!</p>
+<h2>
+    Latest Score:
+    <span th:text="${latestScore}"></span>
+</h2>
+
+<h2>
+    Recommended Career:
+    <span th:text="${career}"></span>
+</h2>
+<br><br>
+
+<a href="/logout">Logout</a>
+
+
 
 </body>
 </html>

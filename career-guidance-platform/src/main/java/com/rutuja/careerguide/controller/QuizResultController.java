@@ -23,8 +23,10 @@ public class QuizResultController {
         return service.saveResult(result);
     }
 
-    @GetMapping
-    public List<QuizResult> getAllResults() {
-        return service.getAllResults();
+    @GetMapping("/student")
+    public List<QuizResult> getResultsByStudentName(
+            @RequestParam String studentName) {
+
+        return service.getResultsByStudentName(studentName);
     }
 }

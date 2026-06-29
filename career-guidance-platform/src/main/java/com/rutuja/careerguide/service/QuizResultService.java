@@ -19,7 +19,14 @@ public class QuizResultService {
         return repository.save(result);
     }
 
-    public List<QuizResult> getAllResults() {
-        return repository.findAll();
+    public List<QuizResult> getResultsByStudentName(
+            String studentName) {
+
+        return repository.findByStudentName(studentName);
+    }
+    public List<QuizResult> getResultsByUserId(
+            Long userId) {
+
+        return repository.findByUserId(userId);
     }
 }

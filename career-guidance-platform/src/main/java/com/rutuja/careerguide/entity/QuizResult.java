@@ -1,7 +1,11 @@
 package com.rutuja.careerguide.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import lombok.*;
+
+import java.time.LocalDate;
 
 @Entity
 @Table(name = "quiz_results")
@@ -16,19 +20,37 @@ public class QuizResult {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(nullable = false)
     private String studentName;
 
-    private int aptitudeScore;
+    @Min(0)
+    @Max(100)
+    private Integer aptitudeScore;
 
-    private int logicalScore;
+    @Min(0)
+    @Max(100)
+    private Integer logicalScore;
 
-    private int managementScore;
+    @Min(0)
+    @Max(100)
+    private Integer managementScore;
 
-    private int creativityScore;
+    @Min(0)
+    @Max(100)
+    private Integer creativityScore;
 
-    private String recommendedCareer;
+    @Min(0)
+    @Max(400)
+    private Integer totalScore;
 
-    @ManyToOne
-    @JoinColumn(name = "user_id")
+    @Builder.Default
+    private LocalDate quizDate = LocalDate.now();
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id", nullable = false)
     private User user;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "career_id")
+    private Career career;
 }
