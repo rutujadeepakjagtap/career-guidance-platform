@@ -1,19 +1,15 @@
 package com.rutuja.careerguide.controller;
 
-import com.rutuja.careerguide.entity.User;
-import com.rutuja.careerguide.entity.Role;
+import com.rutuja.careerguide.dto.request.UserRegistrationRequest;
+import com.rutuja.careerguide.dto.response.UserResponse;
 import com.rutuja.careerguide.service.UserService;
-import org.springframework.stereotype.Controller;
-
-import jakarta.servlet.http.HttpSession;
-import org.springframework.ui.Model;
-
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-@Controller
-@RequestMapping("/users")
+@RestController
+@RequestMapping("/api/users")
 public class UserController {
 
     private final UserService userService;
@@ -23,36 +19,36 @@ public class UserController {
     }
 
     @GetMapping
-    @ResponseBody
-    public List<User> getUsers() {
+    public List<UserResponse> getAllUsers() {
         return userService.getAllUsers();
     }
 
-    @PostMapping
-    @ResponseBody
-    public User createUser(@RequestBody User user) {
-        return userService.saveUser(user);
+    @PostMapping("/register")
+    public UserResponse registerUser(
+            @Valid @RequestBody UserRegistrationRequest request) {
+
+        return userService.registerUser(request);
     }
 
-    @GetMapping("/admin")
-    public String adminDashboard(
-            HttpSession session,
-            Model model) {
+    @PutMapping("/{id}")
+    public UserResponse updateUser(
+            @PathVariable Long id,
+            @Valid @RequestBody UserRegistrationRequest request) {
 
-        User user =
-                (User) session.getAttribute(
-                        "loggedInUser");
+        return userService.updateUser(id, request);
+    }
 
-        if (user == null ||
-                user.getRole() != Role.ADMIN) {
+    @DeleteMapping("/{id}")
+    public String deleteUser(@PathVariable Long id) {
 
-            return "redirect:/login";
-        }
+        userService.deleteUser(id);
 
-        model.addAttribute(
-                "users",
-                userService.getAllUsers());
+        return "User deleted successfully";
+    }
 
-        return "admin-dashboard";
+    @GetMapping("/email/{email}")
+    public UserResponse getUserByEmail(@PathVariable String email) {
+
+        return userService.findUserByEmail(email);
     }
 }

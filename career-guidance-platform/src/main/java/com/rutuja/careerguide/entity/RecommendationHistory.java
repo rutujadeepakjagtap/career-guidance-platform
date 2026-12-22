@@ -37,4 +37,6 @@ public class RecommendationHistory {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "career_id", nullable = false)
     private Career career;
+
+    private String recommendedCareer;
 }

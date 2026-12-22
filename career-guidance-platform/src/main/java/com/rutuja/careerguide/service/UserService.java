@@ -1,6 +1,6 @@
 package com.rutuja.careerguide.service;
 
-import com.rutuja.careerguide.dto.request.LoginRequest;
+import com.rutuja.careerguide.dto.request.UserLoginRequest;
 import com.rutuja.careerguide.dto.request.UserRegistrationRequest;
 import com.rutuja.careerguide.dto.response.UserResponse;
 import com.rutuja.careerguide.entity.Role;
@@ -83,7 +83,7 @@ public class UserService {
         userRepository.deleteById(id);
     }
 
-    public UserResponse login(LoginRequest request){
+    public UserResponse login(UserLoginRequest request){
 
         User user = userRepository.findByEmail(request.getEmail())
                 .orElseThrow(() ->
@@ -151,5 +151,32 @@ public class UserService {
                 .email(user.getEmail())
                 .role(user.getRole())
                 .build();
+    }
+    // ================= OLD METHODS FOR HOMECONTROLLER =================
+
+    public boolean emailExists(String email) {
+        return userRepository.existsByEmail(email);
+    }
+
+    @Transactional
+    public User saveUser(User user) {
+
+        user.setPassword(passwordEncoder.encode(user.getPassword()));
+
+        return userRepository.save(user);
+    }
+
+    public User login(String email, String password) {
+
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException(
+                                "User not found"));
+
+        if (!passwordEncoder.matches(password, user.getPassword())) {
+            throw new ResourceNotFoundException("Invalid password");
+        }
+
+        return user;
     }
 }

@@ -1,31 +1,51 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
 <head>
-    <title>Admin Dashboard</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Career Guidance</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-
-<h1>Admin Dashboard</h1>
-
-<table border="1">
-
-    <tr>
-        <th>ID</th>
-        <th>Name</th>
-        <th>Email</th>
-        <th>Role</th>
-    </tr>
-
-    <tr th:each="user : ${users}">
-        <td th:text="${user.id}"></td>
-        <td th:text="${user.fullName}"></td>
-        <td th:text="${user.email}"></td>
-        <td th:text="${user.role}"></td>
-    </tr>
-
-</table>
-
-<a href="/logout">Logout</a>
-
+    <nav class="navbar fade-in">
+        <div class="nav-brand">Admin<span class="highlight">Panel</span></div>
+        <div class="nav-links">
+            <a href="/logout" class="btn btn-danger btn-sm">Logout</a>
+        </div>
+    </nav>
+    <div class="page-wrapper-dashboard">
+        <div class="dashboard-header slide-up">
+            <h1>Admin Dashboard</h1>
+            <p class="subtitle">Manage users and platform data.</p>
+        </div>
+        
+        <div class="card table-card slide-up delay-1" style="padding: 0;">
+            <div class="table-responsive">
+                <table class="styled-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="user : ${users}">
+                            <td th:text="${user.id}"></td>
+                            <td th:text="${user.fullName}"></td>
+                            <td th:text="${user.email}"></td>
+                            <td><span class="role-badge" th:text="${user.role}"></span></td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(users)}">
+                            <td colspan="4" class="text-center py-4" style="color: var(--text-muted);">No users found.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <script src="/js/main.js"></script>
 </body>
 </html>

@@ -53,4 +53,6 @@ public class QuizResult {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "career_id")
     private Career career;
+
+    private String recommendedCareer;
 }

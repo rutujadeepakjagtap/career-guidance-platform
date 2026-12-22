@@ -1,29 +1,52 @@
 <!DOCTYPE html>
-<html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
 <head>
-    <title>Aptitude Quiz</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aptitude Quiz - Career Guidance</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
+    <nav class="navbar fade-in">
+        <div class="nav-brand">Career<span class="highlight">Guide</span></div>
+        <div class="nav-links">
+            <a href="/dashboard" class="btn btn-outline btn-sm">Dashboard</a>
+            <a href="/logout" class="btn btn-danger btn-sm">Logout</a>
+        </div>
+    </nav>
+    <div class="page-wrapper-dashboard">
+        <div class="card slide-up" style="max-width: 520px; margin: 0 auto;">
+            <h2 class="text-center" style="margin-bottom: 1.5rem;">Aptitude Quiz</h2>
+            <form action="/submitQuiz" method="post" class="styled-form">
+                
+                <div class="question-block">
+                    <p class="question-text">1. What is 5 + 7 ?</p>
+                    <div class="options-group">
+                        <label class="radio-option">
+                            <input type="radio" name="answer" value="10" required>
+                            <span class="radio-custom"></span>
+                            10
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="answer" value="12">
+                            <span class="radio-custom"></span>
+                            12
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="answer" value="15">
+                            <span class="radio-custom"></span>
+                            15
+                        </label>
+                    </div>
+                </div>
 
-<h1>Aptitude Quiz</h1>
-
-<form action="/submitQuiz" method="post">
-
-    <p>1. What is 5 + 7 ?</p>
-
-    <input type="radio" name="answer" value="10">10<br>
-
-    <input type="radio" name="answer" value="12">12<br>
-
-    <input type="radio" name="answer" value="15">15<br>
-
-    <br>
-
-    <button type="submit">
-        Submit Quiz
-    </button>
-
-</form>
-
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-primary full-width">Submit Quiz</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script src="/js/main.js"></script>
 </body>
 </html>

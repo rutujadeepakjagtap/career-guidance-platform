@@ -1,34 +1,50 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
 <head>
-    <title>Dashboard</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Career Guidance</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
+    <nav class="navbar fade-in">
+        <div class="nav-brand">Career<span class="highlight">Guide</span></div>
+        <div class="nav-links">
+            <a href="/quiz" class="btn btn-outline btn-sm">Take Quiz</a>
+            <a href="/logout" class="btn btn-danger btn-sm">Logout</a>
+        </div>
+    </nav>
+    <div class="page-wrapper-dashboard">
+        
+        <div th:if="${error}" class="alert alert-danger text-center mb-4" th:text="${error}"></div>
+        <div th:if="${success}" class="alert alert-success text-center mb-4" th:text="${success}"></div>
 
-<h1>
-    Welcome
-    <span th:text="${name}"></span>
-</h1>
-
-<h2>
-    Total Quizzes:
-    <span th:text="${totalQuizzes}"></span>
-</h2>
-
-<h2>
-    Latest Score:
-    <span th:text="${latestScore}"></span>
-</h2>
-
-<h2>
-    Recommended Career:
-    <span th:text="${career}"></span>
-</h2>
-<br><br>
-
-<a href="/logout">Logout</a>
-
-
-
+        <div class="dashboard-header slide-up">
+            <h1>Welcome, <span th:text="${name}" style="color: var(--primary-text);">Student</span>!</h1>
+            <p class="subtitle">Here is your career progress overview.</p>
+        </div>
+        
+        <div class="stats-grid stagger-in">
+            <div class="stat-card">
+                <div class="stat-icon">📚</div>
+                <h3>Total Quizzes</h3>
+                <div class="stat-value" th:text="${totalQuizzes}">0</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">🎯</div>
+                <h3>Latest Score</h3>
+                <div class="stat-value" th:text="${latestScore}">0</div>
+            </div>
+            
+            <div class="stat-card highlight-card">
+                <div class="stat-icon">🚀</div>
+                <h3>Recommended Career</h3>
+                <div class="stat-value career-text" th:text="${career}">Not Available</div>
+            </div>
+        </div>
+    </div>
+    <script src="/js/main.js"></script>
 </body>
 </html>
